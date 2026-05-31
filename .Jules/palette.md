@@ -1,0 +1,3 @@
+## 2024-05-31 - [Framer Motion Pill Focus Accessibility]
+**Learning:** Animated navigation pills (like Framer Motion's `layoutId` component) can overshadow native focus states, leading to poor keyboard accessibility. When implementing these pills, ensure you explicitly add `focus-visible` styles to the parent link, paired with appropriate `aria-current="page"` attributes.
+**Action:** Always combine interactive custom navigational elements with distinct `focus-visible` ring utilities tailored to the app's palette (e.g., `focus-visible:ring-[rgba(242,216,200,0.5)] focus-visible:ring-offset-[rgba(10,10,14,0.7)]`) to ensure keyboard users receive aesthetic and compliant focus indications.
