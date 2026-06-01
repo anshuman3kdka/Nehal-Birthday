@@ -103,6 +103,7 @@ function GlobalNav() {
       initial={{ y: 60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 0.8, duration: 0.9, ease: [0.25, 0.1, 0.25, 1] }}
+      aria-label="Main navigation"
     >
       {links.map(({ to, label }) => {
         const active = location.pathname === to
@@ -110,8 +111,8 @@ function GlobalNav() {
           <Link
             key={to}
             to={to}
-            className="relative px-5 py-2 rounded-full transition-colors duration-300"
-            style={{ color: active ? '#f2d8c8' : 'rgba(245,245,247,0.5)' }}
+            aria-current={active ? "page" : undefined}
+            className={`relative px-5 py-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgba(242,216,200,0.6)] ${active ? 'text-[#f2d8c8]' : 'text-[rgba(245,245,247,0.5)] hover:text-[rgba(245,245,247,0.9)] hover:bg-[rgba(255,250,240,0.04)]'}`}
           >
             {active && (
               <motion.div
