@@ -1,0 +1,3 @@
+## 2025-02-14 - Framer Motion continuous animation optimization
+**Learning:** When animating element positions continuously with Framer Motion (like custom cursors), using layout properties like `left` and `top` is CPU-bound and causes layout thrashing. Since Framer Motion overrides inline CSS `transform`, you must use negative margins for centering offset instead of CSS `transform: translate(-50%, -50%)` to allow Framer Motion to leverage GPU transforms via `x` and `y`.
+**Action:** Always use `x` and `y` instead of `left`/`top` for continuous Framer Motion position animations, and use negative margins for center alignment.
