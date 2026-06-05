@@ -1,0 +1,3 @@
+## 2024-06-25 - [Interactive Component Hover States]
+**Learning:** In Framer Motion components (and general React styling), applying active states via inline styles (e.g., `style={{ color: active ? '#fff' : 'rgba(255,255,255,0.6)' }}`) completely blocks standard CSS hover pseudo-classes (`:hover`). This is because inline styles have higher specificity. Furthermore, animated interactive links must include `aria-current="page"` and visible focus rings (`focus-visible:ring-2`) for keyboard users.
+**Action:** Always prefer using conditional Tailwind utility classes or custom CSS over inline styles for active component states so that interactive hover and focus states remain functional. Apply `aria-current` and keyboard focus outlines to all interactive animated components.
