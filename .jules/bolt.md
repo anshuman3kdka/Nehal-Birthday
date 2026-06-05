@@ -1,0 +1,4 @@
+## Performance Journal
+## 2024-06-05 - Continuous Animation Optimization
+**Learning:** When animating element positions continuously with Framer Motion, passing CPU layout properties like `left` and `top` triggers full reflows and repaints every frame, causing a major performance bottleneck for tracking animations. Framer Motion overrides any inline CSS `transform` declarations.
+**Action:** Always map Framer Motion values to `x` and `y` props to leverage hardware-accelerated transforms. Because `transform` is completely taken over by Framer Motion, use negative margins (e.g., `margin-left` and `margin-top`) rather than `transform: translate(-50%, -50%)` to properly center absolute positioned elements visually.
