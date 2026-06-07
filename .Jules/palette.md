@@ -1,0 +1,3 @@
+## 2025-03-05 - Missing Focus States & ARIA Attributes on Animated Links
+**Learning:** Highly customized, animated interactive components (like Framer Motion-driven `<Link>` pills) often lose native browser accessibility markers and focus states. Relying solely on colors and custom hover states completely hides interactivity from keyboard and screen reader users.
+**Action:** Always pair animated interactive elements with standard HTML accessibility attributes (e.g., `aria-current="page"`) and ensure they have visible focus states (e.g., `focus-visible:ring-2`) using utility classes that don't disrupt the design.
