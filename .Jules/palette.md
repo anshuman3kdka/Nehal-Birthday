@@ -1,0 +1,3 @@
+## 2024-06-09 - Navigation Active States & Accessibility
+**Learning:** Using inline styles for dynamic active states (like `style={{ color: active ? '...' : '...' }}`) overrides hover utility classes, stripping interactive feedback from components. Additionally, custom animated active indicators (like Framer Motion `layoutId` pills) provide no semantic context to screen readers or keyboard navigation.
+**Action:** Replace inline styles with template literal Tailwind classes (e.g., `${active ? 'text-[color]' : 'text-[muted] hover:text-[color]'}`) to preserve hover states. Always pair visual active animations with `aria-current="page"` and explicit `focus-visible` utility classes (e.g., `focus-visible:ring-2`) to ensure full accessibility and usability.
