@@ -1,0 +1,3 @@
+## 2026-06-09 - Memory Leak in Lenis RAF Loop
+**Learning:** Initializing smooth scrolling libraries like Lenis inside a React `useEffect` using `requestAnimationFrame` creates a continuous loop. If the `requestAnimationFrame` ID is not captured and cancelled via `cancelAnimationFrame` in the cleanup function, the loop continues to run even after the component unmounts, leading to memory leaks and degraded performance over time as unmounted components still process frames.
+**Action:** Always store the return value of `requestAnimationFrame` when used within a React component's lifecycle and ensure `cancelAnimationFrame` is called in the corresponding `useEffect` cleanup block.
