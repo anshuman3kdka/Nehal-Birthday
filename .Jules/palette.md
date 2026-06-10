@@ -1,0 +1,3 @@
+## 2024-03-24 - [Avoid Inline Styles for Interactive Elements]
+**Learning:** In GlobalNav, using inline styles for the active link color (`style={{ color: active ? '#f2d8c8' : '...' }}`) completely overrides standard CSS hover/focus rules because inline styles have the highest specificity. This prevents interactive touches like `hover:text-white` or keyboard focus styles from working properly. Additionally, animated Framer Motion layoutId pills should always be paired with semantic `aria-current="page"` for accessibility.
+**Action:** When styling active states in navigation, exclusively use conditional Tailwind utility classes instead of inline styles, and always pair active visual indicators with `aria-current`.
