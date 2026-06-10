@@ -184,9 +184,17 @@ function AppInner() {
 export default function App() {
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true })
-    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf) }
-    requestAnimationFrame(raf)
-    return () => lenis.destroy()
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf)
+    }
+    // ⚡ Bolt: Store the animation frame ID to prevent orphaned recursive loops and memory leaks upon component unmount
+    rafId = requestAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    }
   }, [])
 
   return (
