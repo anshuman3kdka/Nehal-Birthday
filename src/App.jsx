@@ -184,9 +184,22 @@ function AppInner() {
 export default function App() {
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true })
-    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf) }
-    requestAnimationFrame(raf)
-    return () => lenis.destroy()
+    let rafId
+
+    // ⚡ Bolt Performance Optimization:
+    // What: Store requestAnimationFrame ID and cancel it on unmount.
+    // Why: Prevents orphan recursive loops that leak memory and spike CPU on component unmount (e.g., StrictMode double mounts).
+    // Impact: Avoids duplicating a 60fps frame loop which otherwise runs infinitely.
+    const raf = (time) => {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+    rafId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+    }
   }, [])
 
   return (

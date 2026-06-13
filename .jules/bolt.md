@@ -1,0 +1,3 @@
+## 2026-06-13 - [Preventing memory leaks from recursive requestAnimationFrame]
+**Learning:** Initializing recursive loops like `requestAnimationFrame` for smooth scrolling (e.g., Lenis) inside a React `useEffect` without storing and canceling the animation ID creates memory leaks. When the component unmounts (such as during StrictMode double-invocations or HMR), the `raf` function continues to call itself 60 times a second infinitely, severely degrading performance by running orphan background loops.
+**Action:** Always store the returned ID from `requestAnimationFrame` in a variable and explicitly call `cancelAnimationFrame` within the `useEffect` cleanup function to ensure the loop terminates when the component is unmounted.
