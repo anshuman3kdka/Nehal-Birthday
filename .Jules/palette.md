@@ -1,0 +1,3 @@
+## 2024-05-18 - [Navigation Layout ID Interoperability]
+**Learning:** Found that when mixing Framer Motion `layoutId` active indicators with standard navigation links, inline style properties (like `style={{ color: active ? '...' : '...' }}`) completely override CSS hover states, making standard Tailwind hover utilities ineffective. Additionally, active visual states driven by Framer Motion should always be paired with standard `aria-current="page"` attributes to ensure screen readers understand the active page state exactly as sighted users do.
+**Action:** Always prefer conditional utility classes over inline styles for active states to preserve hover interoperability. Ensure animated active states are paired with semantic ARIA attributes.
