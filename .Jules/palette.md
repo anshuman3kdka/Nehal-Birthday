@@ -1,0 +1,3 @@
+## 2026-06-17 - [Accessible Active States with Framer Motion Links]
+**Learning:** Animated active links using custom styled components (like those wrapping Framer Motion elements) often lack standard semantic HTML attributes for active navigation items, making them invisible to screen readers, and often miss keyboard focus styles making navigation unclear for keyboard-only users.
+**Action:** Always pair animated interactive active link elements with standard HTML accessibility attributes (like `aria-current="page"`) and ensure explicitly visible focus states for keyboard users (e.g., `focus-visible:ring-2`) via Tailwind or standard CSS pseudo-classes.
