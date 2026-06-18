@@ -1,0 +1,3 @@
+## 2024-03-20 - Navigation Hover Interactions Overridden by Inline Styles
+**Learning:** In Framer Motion animated components, using inline `style={{ color: ... }}` for conditional active states overrides standard CSS hover rules (e.g., `hover:text-blue`), making non-active elements unresponsive to cursor hover. Additionally, animated `layoutId` pill indicators require explicit ARIA tags (`aria-current="page"`) and visible focus rings (`focus-visible:ring-2`) to remain accessible to screen readers and keyboard users.
+**Action:** Always use utility classes (like Tailwind template literals) instead of inline styles for conditional colors/states, and pair animated active states with standard HTML accessibility attributes and focus indicators.
