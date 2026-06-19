@@ -1,0 +1,3 @@
+## 2023-10-24 - Framer Motion Continuous Animation Bottleneck
+**Learning:** Continuous animation (like a custom cursor following the mouse) bound to CPU layout properties (`left`/`top`) forces expensive reflows every frame, causing measurable main thread blocking.
+**Action:** Always animate using GPU-accelerated `x` and `y` properties in Framer Motion instead. Because Framer Motion takes full control of the inline `transform` style, using traditional CSS `transform: translate(-50%, -50%)` for centering conflicts with these updates. The correct architecture is to use negative `margin-top` and `margin-left` in the CSS class to handle the visual centering offset, allowing Framer Motion to freely animate the translate values without interference.
