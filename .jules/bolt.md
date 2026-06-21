@@ -1,0 +1,3 @@
+## 2024-06-21 - Custom Cursor Layout Thrashing
+**Learning:** Animating continuous element positions (like custom cursors) with Framer Motion using `left` and `top` properties causes severe CPU-bound layout thrashing. Because Framer Motion overrides inline CSS `transform` properties, we must use negative margins for centering offsets instead of `transform: translate(-50%, -50%)`.
+**Action:** Always animate positional changes continuously using `x` and `y` motion properties to leverage GPU transforms, and adjust CSS centering with `margin-left` and `margin-top` when Framer Motion takes over transforms.
