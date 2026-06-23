@@ -1,0 +1,3 @@
+## 2024-05-18 - Unblocking Hover States on Animated Navigation
+**Learning:** Using inline `style` objects to conditionally color active navigation items prevents CSS hover pseudo-classes (like Tailwind's `hover:text-something`) from applying correctly due to CSS specificity rules.
+**Action:** Always replace inline styling for dynamic states with conditionally applied utility classes (`className={\`... \${active ? 'text-primary' : 'text-muted'}\`}`) to ensure native hover interactions and focus states remain functional. When animating active state pills using Framer Motion (`layoutId`), pair the structure with explicit `aria-current="page"` and `focus-visible` styling for optimal accessibility.
