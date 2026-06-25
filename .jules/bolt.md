@@ -1,0 +1,3 @@
+## 2024-05-19 - [Memory Leak with Uncancelled requestAnimationFrame in Smooth Scrolling]
+**Learning:** Found a memory leak anti-pattern in `src/App.jsx` where a continuous loop (`requestAnimationFrame` for Lenis smooth scrolling) inside a React `useEffect` was initialized without storing its ID or calling `cancelAnimationFrame` in the cleanup function. This leads to memory leaks and background processing overhead when the component unmounts.
+**Action:** Always store the animation frame ID when initializing continuous loops and ensure `cancelAnimationFrame(id)` is explicitly called in the `useEffect` cleanup function to prevent memory leaks and unnecessary CPU usage.

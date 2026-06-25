@@ -184,9 +184,17 @@ function AppInner() {
 export default function App() {
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true })
-    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf) }
-    requestAnimationFrame(raf)
-    return () => lenis.destroy()
+    let animationFrameId
+    const raf = (time) => {
+      lenis.raf(time)
+      animationFrameId = requestAnimationFrame(raf)
+    }
+    animationFrameId = requestAnimationFrame(raf)
+    return () => {
+      // Bolt optimization: Cancel the animation frame to prevent memory leaks and unnecessary CPU usage on unmount
+      if (animationFrameId) cancelAnimationFrame(animationFrameId)
+      lenis.destroy()
+    }
   }, [])
 
   return (
