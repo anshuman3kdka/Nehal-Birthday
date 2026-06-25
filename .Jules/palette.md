@@ -1,0 +1,3 @@
+## 2023-10-25 - Interactive Feedback on Floating Controls
+**Learning:** Floating action buttons (like scroll controls on mobile devices) often miss hover and focus-visible states because designers focus solely on the touch interaction. While touch works, ensuring a clear focus indicator is crucial for any keyboard navigation, and a subtle hover state provides a tactile feel for pointer devices (like mice on hybrid laptops/tablets).
+**Action:** When adding utility controls (e.g. scroll up/down) styled as floating pill buttons, always apply explicit `hover:` background changes and `focus-visible:ring` utilities to ensure visual feedback across all input methods.
