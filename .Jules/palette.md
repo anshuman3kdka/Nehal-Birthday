@@ -1,0 +1,3 @@
+## 2026-06-26 - Inline Styles Blocking Hover Interactions
+**Learning:** Using inline styles for active component states (like active navigation links) overrides CSS hover interactions, preventing hover states from activating. Additionally, floating utility controls and animated interactive elements require standard HTML accessibility attributes (like `aria-current`) and visible focus states (e.g., `focus-visible:ring-2`) for keyboard users to navigate effectively.
+**Action:** Consistently rely on Tailwind utility classes rather than inline styles to handle dynamic active and hover states simultaneously. Always pair custom animated controls with semantic ARIA labels and explicit focus indicators.
