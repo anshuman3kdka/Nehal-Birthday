@@ -1,0 +1,3 @@
+## 2025-02-27 - Framer Motion Continuous Animation Optimization
+**Learning:** Using `left` and `top` properties for continuous pointer-tracked animations with Framer Motion causes heavy CPU-bound layout thrashing. Furthermore, Framer Motion aggressively overrides inline CSS `transform` properties, meaning combining Framer Motion updates with `transform: translate(-50%, -50%)` in standard CSS leads to positioning conflicts and jank.
+**Action:** When animating element positions continuously (e.g., custom cursors), use `x` and `y` motion properties to leverage GPU-accelerated transforms. To center these elements, explicitly remove `transform: translate` from their CSS and use negative `margin-top` and `margin-left` values based on the element's explicit dimensions.
