@@ -1,0 +1,3 @@
+## 2023-10-25 - Prevent requestAnimationFrame memory leaks in React StrictMode
+**Learning:** When using smooth scrolling libraries like Lenis within a React component's `useEffect`, the `requestAnimationFrame` loop initiated inside the effect can leak and run continuously if its ID is not stored and canceled during component unmount. This is especially noticeable in React StrictMode, where components mount, unmount, and remount immediately, potentially spawning multiple conflicting RAF loops.
+**Action:** Always capture the ID returned by `requestAnimationFrame` within `useEffect` initialization logic, and ensure `cancelAnimationFrame(id)` is explicitly called in the cleanup return function alongside any library-specific destruction methods.
