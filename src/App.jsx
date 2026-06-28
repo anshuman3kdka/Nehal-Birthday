@@ -17,9 +17,9 @@ function CustomCursor({ x, y }) {
 
   return (
     <div className="custom-cursor fixed top-0 left-0 pointer-events-none hidden md:block" style={{ zIndex: 9999 }}>
-      <motion.div className="cursor-dot" style={{ left: x, top: y }} />
-      <motion.div className="cursor-ring" style={{ left: ringX, top: ringY }} />
-      <motion.div className="cursor-glow" style={{ left: glowX, top: glowY }} />
+      <motion.div className="cursor-dot" style={{ x, y }} />
+      <motion.div className="cursor-ring" style={{ x: ringX, y: ringY }} />
+      <motion.div className="cursor-glow" style={{ x: glowX, y: glowY }} />
     </div>
   )
 }
@@ -184,9 +184,13 @@ function AppInner() {
 export default function App() {
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true })
-    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf) }
-    requestAnimationFrame(raf)
-    return () => lenis.destroy()
+    let frameId;
+    const raf = (time) => { lenis.raf(time); frameId = requestAnimationFrame(raf) }
+    frameId = requestAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(frameId)
+      lenis.destroy()
+    }
   }, [])
 
   return (
