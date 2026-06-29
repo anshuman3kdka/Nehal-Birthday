@@ -183,10 +183,18 @@ function AppInner() {
 
 export default function App() {
   useEffect(() => {
+    let frameId;
     const lenis = new Lenis({ lerp: 0.08, smoothWheel: true })
-    const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf) }
-    requestAnimationFrame(raf)
-    return () => lenis.destroy()
+
+    // ⚡ Bolt: Performance Fix - Cancel requestAnimationFrame loop on unmount.
+    // Prevents severe memory leaks and performance degradation from concurrent loops spawning in React Strict Mode.
+    // Impact: Avoids duplicating the rendering loop when component remounts.
+    const raf = (time) => { lenis.raf(time); frameId = requestAnimationFrame(raf) }
+    frameId = requestAnimationFrame(raf)
+    return () => {
+      cancelAnimationFrame(frameId);
+      lenis.destroy();
+    }
   }, [])
 
   return (
