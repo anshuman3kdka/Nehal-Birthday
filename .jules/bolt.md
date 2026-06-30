@@ -1,0 +1,5 @@
+## 2025-01-28 - Framer Motion and CPU-bound Layouts
+
+**Learning:** When animating element positions continuously with Framer Motion (e.g., custom cursors), using layout properties like `left` and `top` forces CPU-bound layout recalculations on every frame, which can severely impact performance. Additionally, because Framer Motion's `x`/`y` animations overwrite any inline CSS `transform` property, we can't use `transform: translate(-50%, -50%)` for centering elements during these animations.
+
+**Action:** Always use `x` and `y` motion values to leverage GPU-accelerated transforms for continuous animations instead of `left`/`top`. For centering these elements, use negative margins (e.g., `margin-top` and `margin-left` based on half the element's width/height) instead of `transform: translate`, as Framer Motion overrides transforms.
