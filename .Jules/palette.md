@@ -1,0 +1,3 @@
+## 2025-02-14 - Navigation Accessibility Pattern
+**Learning:** Animated navigation links using Framer Motion (like `layoutId` pills) often lack native accessibility attributes and rely heavily on visual cues (like inline styling) for state indication, making them inaccessible to keyboard and screen reader users. The inline styling also interferes with standard CSS hover states.
+**Action:** Always replace inline styling for active states with conditional Tailwind classes to allow for hover and focus pseudo-classes. Ensure `aria-current="page"` is used for the active route, and provide visible focus indicators (`focus-visible:ring-2`) for keyboard navigation.
