@@ -1,0 +1,3 @@
+## 2024-05-18 - Hover & Focus States for Floating Action Buttons
+**Learning:** Floating action buttons and utility controls (like mobile scroll buttons) without explicit hover states (`hover:bg-*`) and visible focus indicators (`focus-visible:ring`) degrade the experience for both pointer device users (lacking tactile feedback) and keyboard navigators (losing focus tracking). This is especially critical on utility panels which might overlay content.
+**Action:** Always include explicit hover and focus-visible states on interactive utility controls, utilizing existing palette tokens for consistency.
