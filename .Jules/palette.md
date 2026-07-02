@@ -1,0 +1,3 @@
+## 2024-07-01 - Global Navigation & FAB Accessibility Fixes
+**Learning:** React Router active class stylings (e.g., inline dynamic colors) override standard CSS pseudo-classes (`hover:`, `focus-visible:`), breaking interactive accessibility states. FABs (Floating Action Buttons) on mobile-first apps without explicit ARIA labels and focus rings create accessibility dead-zones.
+**Action:** Always prefer standard Tailwind utility classes for active states rather than inline styles to ensure pseudo-classes function correctly. Always include `aria-label` on icon-only FABs and `focus-visible:ring-2` to support keyboard navigation explicitly.
