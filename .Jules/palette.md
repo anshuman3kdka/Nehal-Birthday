@@ -1,0 +1,3 @@
+## 2024-05-18 - Pair Animated & Utility Controls with Standard A11y Attributes
+**Learning:** When building highly-stylized navigation (e.g., Framer Motion pills) and floating utility controls (like scroll buttons), purely visual active states or custom touch interactions aren't enough for accessibility.
+**Action:** Always pair these interactive elements with standard HTML accessibility attributes (like `aria-current="page"`) and ensure they have explicit, visible focus states (`focus-visible:ring-2`) and hover feedback to support keyboard and pointer navigation while maintaining the design system's aesthetics.
