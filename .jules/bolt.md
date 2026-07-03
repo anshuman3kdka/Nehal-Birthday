@@ -1,0 +1,3 @@
+## 2024-07-03 - Framer Motion continuous animation layout thrashing
+**Learning:** Animating element positions continuously with Framer Motion (e.g., custom cursors) using `left` and `top` properties causes severe layout thrashing and is CPU-bound, as the browser recalculates layout on every frame.
+**Action:** When animating element positions continuously with Framer Motion, use `x` and `y` properties to leverage GPU hardware-accelerated transforms instead of CPU-bound layout properties like `left` and `top`. Because Framer Motion overrides the inline CSS `transform` property when animating `x` and `y`, use negative margins for centering offsets instead of `transform: translate(-50%, -50%)`.
