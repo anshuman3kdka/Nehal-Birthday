@@ -1,0 +1,3 @@
+## 2024-07-04 - Floating Action Buttons Need Explicit Focus & Hover States
+**Learning:** Utility controls (like scroll buttons) on mobile views often lack explicit hover and focus states because they are primarily designed for touch devices. However, this degrades accessibility for keyboard users and users with pointer devices on smaller screens or hybrid devices.
+**Action:** Always include explicit hover (`hover:bg-*`) and focus (`focus-visible:ring-*`) states to floating utility controls to support all interaction modalities and maintain consistent tactile feedback.
