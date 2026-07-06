@@ -1,0 +1,3 @@
+## 2024-07-06 - Memory Leaks with Lenis and requestAnimationFrame
+ **Learning:** When initializing continuous loops like `requestAnimationFrame` for smooth scrolling (e.g., Lenis) inside a React `useEffect`, the animation loop will continue running even after the component unmounts unless explicitly stopped. This causes a memory leak and unnecessary CPU usage.
+ **Action:** Always store the ID returned by `requestAnimationFrame` and call `cancelAnimationFrame(id)` in the cleanup function of the `useEffect` to ensure the loop stops when the component unmounts.
