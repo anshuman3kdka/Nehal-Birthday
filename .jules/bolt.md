@@ -1,0 +1,3 @@
+## 2024-05-24 - Leaking requestAnimationFrame inside React useEffect loops
+**Learning:** When using smooth scrolling libraries like Lenis or any other continuous loop driven by `requestAnimationFrame` inside a React `useEffect`, failing to capture the frame ID and cancel it on unmount leads to orphaned animation loops. This is especially problematic in React 18+ StrictMode (which mounts, unmounts, and remounts components) and during Hot Module Replacement (HMR) during development, causing CPU over-utilization and memory leaks.
+**Action:** Always store the animation frame ID returned by `requestAnimationFrame` and call `cancelAnimationFrame(id)` inside the `useEffect` cleanup function.
